@@ -10,7 +10,7 @@
 
 ![Дашборд за день](docs/img/dashboard.png)
 
-**Прототип:** https://docs.nikita-semikopov.ru/skynet/ — открывается без входа, данные учебные.
+**Прототип:** https://nikita-semikopov.ru/skynet/ — открывается без входа, данные учебные.
 
 ## Содержание
 
