@@ -1,0 +1,49 @@
+/* Итоги дня: читаемый лист, который так же выглядит в PDF. Цвета — из темы кабинета, при печати — светлые. */
+.report-page { min-height: 100vh; background: var(--background); color: var(--foreground); padding: 24px max(16px, 4vw) 64px; }
+.report-toolbar { max-width: 980px; margin: 0 auto 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.report-back { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 14px; }
+.report-back:hover { color: var(--foreground); }
+.report-sheet { max-width: 980px; margin: 0 auto; background: var(--surface); border-radius: 24px; padding: 36px 40px; display: flex; flex-direction: column; gap: 28px; }
+.report-head h1 { font-size: 30px; font-weight: 600; letter-spacing: -0.02em; margin: 4px 0; }
+.report-eyebrow { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.report-muted { color: var(--muted); }
+.report-muted.small, .small { font-size: 12.5px; }
+.report-numbers { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.report-num { display: flex; flex-direction: column; gap: 4px; background: var(--default); border-radius: 16px; padding: 14px 16px; font-size: 13px; }
+.report-num strong { font-size: 40px; font-weight: 600; line-height: 1.05; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+.report-num strong.good { color: var(--success); }
+.report-num strong.warn { color: var(--warning); }
+.report-num strong.bad, .bad { color: var(--danger); }
+.report-conclusion { font-weight: 600; margin-top: -12px; }
+.report-block { display: flex; flex-direction: column; gap: 12px; }
+.report-block h2 { font-size: 18px; font-weight: 600; }
+.report-block-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.report-recs { background: var(--default); border-radius: 18px; padding: 20px 22px; }
+.report-recs ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; line-height: 1.5; }
+.report-note { font-size: 12.5px; color: var(--muted); }
+.report-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.report-table th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 500; padding: 8px 10px; border-bottom: 1px solid var(--separator, rgba(128,128,128,.25)); }
+.report-table td { padding: 10px; vertical-align: top; border-bottom: 1px solid var(--separator, rgba(128,128,128,.18)); }
+.report-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.strong { font-weight: 600; }
+.report-quote { display: block; font-size: 13.5px; line-height: 1.45; margin-top: 4px; color: inherit; }
+.report-quote:hover { text-decoration: underline; }
+.report-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.report-card { background: var(--default); border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.report-pair { display: flex; flex-direction: column; gap: 4px; }
+.report-fix { font-size: 13.5px; color: var(--success); }
+.report-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
+.report-rules ul { margin: 0; padding-left: 18px; font-size: 13px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+@media (max-width: 760px) { .report-numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); } .report-cards { grid-template-columns: 1fr; } .report-sheet { padding: 24px 18px; } }
+@media print {
+  :root, html, body, .report-page { background: #fff !important; color: #111 !important; }
+  .no-print { display: none !important; }
+  .report-page { padding: 0; }
+  .report-sheet { background: #fff; padding: 0; border-radius: 0; max-width: none; color: #111; }
+  .report-num, .report-card, .report-recs { background: #f3f4f3; break-inside: avoid; }
+  .report-muted, .report-note, .report-eyebrow, .report-rules ul { color: #555 !important; }
+  .report-block { break-inside: auto; }
+  .report-table tr { break-inside: avoid; }
+  a { color: #111 !important; text-decoration: none; }
+  @page { size: A4; margin: 14mm; }
+}

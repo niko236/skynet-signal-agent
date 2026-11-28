@@ -1,0 +1,57 @@
+/* Движение экрана разбора визита: сдержанно, без свечений. Уважает prefers-reduced-motion. */
+
+@keyframes sv-grow-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes sv-fade-up {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes sv-ring {
+  from { stroke-dashoffset: var(--sv-ring-len); }
+}
+@keyframes sv-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+.sv-grow {
+  transform-origin: left center;
+  animation: sv-grow-x 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.sv-fade {
+  animation: sv-fade-up 360ms ease-out both;
+}
+.sv-ring {
+  animation: sv-ring 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.sv-blink {
+  animation: sv-blink 1.2s ease-in-out infinite;
+}
+.sv-lift {
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+.sv-lift:hover {
+  transform: translateY(-1px);
+}
+
+/* Тонкая полоса прокрутки у расшифровки в правой панели. */
+.sv-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--muted) 35%, transparent) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-grow,
+  .sv-fade,
+  .sv-ring,
+  .sv-blink {
+    animation: none;
+  }
+  .sv-lift,
+  .sv-lift:hover {
+    transition: none;
+    transform: none;
+  }
+}

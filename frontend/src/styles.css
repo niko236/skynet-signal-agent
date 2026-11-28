@@ -1,0 +1,167 @@
+@import "@fontsource-variable/inter";
+@import "tailwindcss";
+@import "@heroui/styles";
+@import "@heroui-pro/react/css";
+
+@source "./**/*.{ts,tsx}";
+
+/* Шрифт заказчика: Inter Variable. Тема HeroUI остаётся стандартной. */
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+:root {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --field-shadow: 0 0 0 0 transparent inset;
+  --surface-shadow: 0 0 0 0 transparent inset;
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+}
+
+body {
+  background-color: var(--background);
+}
+
+.signal-page-menu {
+  width: 44px;
+  height: 44px;
+  margin-block: -4px;
+  margin-inline-start: -6px;
+  flex: none;
+}
+
+.signal-sidebar {
+  --sidebar-width-collapsed: 64px;
+  --sidebar-ease: cubic-bezier(0.2, 0, 0, 1);
+  --signal-sidebar-control-size: 40px;
+}
+
+.signal-sidebar[data-slot="sidebar-mobile"] {
+  --signal-sidebar-control-size: 44px;
+}
+
+.signal-sidebar .signal-sidebar-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--signal-sidebar-control-size);
+  align-items: center;
+  gap: 0;
+}
+
+.signal-sidebar-brand {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.signal-sidebar-brand[aria-hidden="true"] {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .signal-sidebar[data-collapsible="icon"][data-state="expanded"] .signal-sidebar-brand {
+    transition: visibility 0s var(--sidebar-duration);
+  }
+}
+
+.signal-sidebar .signal-sidebar-control {
+  width: var(--signal-sidebar-control-size);
+  min-width: var(--signal-sidebar-control-size);
+  height: var(--signal-sidebar-control-size);
+  margin-inline-start: 0;
+  border-radius: 12px;
+  color: var(--muted);
+}
+
+.signal-sidebar .signal-sidebar-control:is(:hover, :focus-visible) {
+  color: var(--foreground);
+}
+
+.signal-sidebar [data-slot="sidebar-menu-item-content"],
+.signal-sidebar[data-collapsible="icon"][data-state="collapsed"] [data-slot="sidebar-menu-item-content"] {
+  min-height: var(--signal-sidebar-control-size);
+  justify-content: flex-start;
+  padding-inline: 10px;
+  border-radius: 12px;
+}
+
+/* Подсветка реплики, к которой перешли по таймкоду. */
+@keyframes seg-flash {
+  0% { background-color: color-mix(in oklab, var(--accent) 22%, transparent); }
+  100% { background-color: color-mix(in oklab, var(--accent) 9%, transparent); }
+}
+.seg-active {
+  animation: seg-flash 1.6s ease-out forwards;
+}
+
+/* ───────── Третья очередь: цвет несёт смысл (docs/DESIGN-V3.md, раздел 1) ───────── */
+:root {
+  /* внешняя причина / не подошли условия — тёмно-серый, полоса должна читаться */
+  --tone-external: color-mix(in oklab, var(--foreground) 46%, var(--background));
+  /* не определено, н/п — светло-серый */
+  --tone-unknown: color-mix(in oklab, var(--foreground) 16%, var(--background));
+}
+.bg-tone-external { background-color: var(--tone-external); }
+.bg-tone-unknown { background-color: var(--tone-unknown); }
+.text-tone-external { color: var(--tone-external); }
+
+/* Серый мягкий чип: заметная заливка без рамки на любом фоне */
+.chip--default.chip--soft {
+  --chip-bg: color-mix(in oklab, var(--foreground) 8%, transparent);
+}
+
+/* Полосы и столбцы вырастают при появлении */
+@keyframes grow-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.grow-x {
+  transform-origin: left center;
+  animation: grow-x 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Плитка и карточка-ссылка: фон и подъём на 1 px при наведении */
+.lift {
+  transition: background-color 150ms ease-out, transform 150ms ease-out;
+}
+.lift:hover {
+  transform: translateY(-1px);
+}
+
+/* Ссылки без подчёркивания по умолчанию, подчёркивание при наведении */
+.link-quiet {
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+.link-quiet:hover {
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grow-x { animation: none; }
+  .lift, .lift:hover { transition: none; transform: none; }
+  .seg-active { animation: none; }
+}
+
+/* Главный блок на тёмной подложке: серые доли полосы светлее, чтобы читались на тёмном */
+.loss-dark {
+  --tone-external: color-mix(in oklab, var(--background) 58%, var(--foreground));
+  --tone-unknown: color-mix(in oklab, var(--background) 40%, var(--foreground));
+}
+
+/* Печать памятки: на листе только карточка памятки, без панели и кнопок */
+@media print {
+  @page { margin: 16mm; }
+  html, body { background: white !important; }
+  body * { visibility: hidden; }
+  #memo-print, #memo-print * { visibility: visible; }
+  #memo-print {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    background: white;
+    color: black;
+  }
+}

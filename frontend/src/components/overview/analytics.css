@@ -1,0 +1,197 @@
+.overview-analytics {
+  --analytics-card-radius: 28px;
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+.analytics-scope {
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+.analytics-layout {
+  --conversion-column: clamp(265px, 30cqi, 370px);
+  display: grid;
+  gap: 16px;
+  grid-template-columns: var(--conversion-column) minmax(0, 1fr);
+}
+.reasons-layout {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, min(44%, 460px)) minmax(0, 1fr);
+}
+#dashboard-refusal-reasons { scroll-margin-block-start: 16px; }
+.analytics-card {
+  min-width: 0;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--analytics-card-radius);
+  padding: clamp(18px, 2.2cqi, 28px);
+}
+.analytics-card h2 { margin: 0; font-size: 17px; font-weight: 560; line-height: 1.3; letter-spacing: -.03em; }
+.analytics-number { font-size: clamp(44px, 5.5cqi, 66px); font-weight: 560; letter-spacing: -.068em; font-variant-numeric: tabular-nums; line-height: 1; }
+.consultation-metrics em { font-size: .54em; font-style: normal; font-weight: 480; margin-left: .08em; letter-spacing: -.045em; }
+.analytics-neutral { background: var(--surface); color: var(--foreground); }
+.overview-peak {
+  --peak-title-size: 16px;
+  --peak-meta-size: 13px;
+  --peak-text-weight: 450;
+  --peak-padding: clamp(18px, 2.2cqi, 28px);
+  --peak-number-size: clamp(52px, 5.4cqi, 66px);
+  --peak-muted: #bedbd2;
+  --peak-tooltip-surface: #102920;
+  --peak-tooltip-border: rgb(151 234 195 / .24);
+  position: relative;
+  min-width: 0;
+  min-block-size: calc(var(--conversion-column) * 1.25);
+  border-radius: var(--analytics-card-radius);
+  background: #061815;
+  overflow: hidden;
+}
+.overview-peak-content { position: absolute; inset: 0; }
+.overview-peak [data-part="summary"] { position: absolute; inset: 0; pointer-events: none; }
+.overview-peak [data-part="title"] { font-size: var(--peak-title-size); font-weight: 560; line-height: 1.3; }
+.overview-peak [data-part="updated"],
+.overview-peak [data-part="caption"] { color: var(--peak-muted); font-size: var(--peak-meta-size); line-height: 1.35; }
+.overview-peak [data-part="summary-value"] { display: flex; align-items: center; gap: 8px; }
+.overview-peak [data-part="suffix"] { font-size: .72em; }
+.overview-peak [data-peak-layout="portrait"] [data-part="title"],
+.overview-peak [data-peak-layout="portrait"] [data-part="summary-value"] {
+  position: absolute;
+  inset-inline: var(--peak-padding);
+  text-align: center;
+}
+.overview-peak [data-peak-layout="portrait"] [data-part="title"] { top: 64.5%; }
+.overview-peak [data-peak-layout="portrait"] [data-part="updated"] { position: absolute; top: var(--peak-padding); left: var(--peak-padding); }
+.overview-peak [data-peak-layout="portrait"] [data-part="summary-value"] { top: 71%; flex-direction: column; }
+.overview-peak [data-peak-layout="wide"] [data-part="summary"] { padding: var(--peak-padding); }
+.overview-peak [data-peak-layout="wide"] [data-part="summary-heading"] {
+  display: flex;
+  gap: 4px 16px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.overview-peak [data-peak-layout="wide"] [data-part="summary-value"] { gap: 12px; margin-top: 8px; }
+.overview-peak [data-part="axis"] {
+  pointer-events: none;
+  border-top: 1px solid rgb(190 219 210 / .23);
+  color: var(--peak-muted);
+  font-size: 11px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.overview-peak [data-part="axis"] span { position: absolute; top: 9px; transform: translateX(-50%); white-space: nowrap; }
+.reason-list { display: flex; flex-direction: column; margin-top: 12px; }
+.analysis-list-row {
+  display: flex; width: 100%; min-height: 39px; gap: 8px; align-items: center;
+  padding: 6px 4px; border-radius: 9px; font-size: 14px; line-height: 1.35; text-align: start;
+}
+button.analysis-list-row { cursor: pointer; }
+.analysis-list-row > span { min-width: 0; flex: 1; }
+.analysis-list-row b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.analysis-list-row:is(:hover:enabled,:focus-visible,[data-active="true"]) { background: var(--default); }
+.legend-dot { display: inline-block; flex: none; width: 7px; height: 7px; border-radius: 50%; }
+.analysis-conclusion { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.overview-wheel { width: min(100%, 400px); max-width: none; margin: 4px auto; }
+.reason-list-card .reason-list { flex: 1; }
+.reason-list-card .analysis-list-row { flex: 1; }
+.funnel-card {
+  --funnel-visits: #22a97d;
+  --funnel-refusals: #e6a13f;
+  --funnel-seller: #e76e62;
+  --funnel-seller-end: #cf3c50;
+  gap: 14px;
+}
+.dark .funnel-card {
+  --funnel-visits: #35e8ac;
+  --funnel-refusals: #ffba52;
+  --funnel-seller: #ff7561;
+  --funnel-seller-end: #f6486d;
+}
+.funnel-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+.funnel-plot { margin-block: auto; }
+.funnel-plot > p { margin-top: 12px; }
+.overview-funnel { block-size: clamp(166px, 23cqi, 252px); }
+.funnel-outcomes { display: flex; flex-wrap: wrap; gap: 8px; }
+.funnel-outcome {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  max-width: 100%;
+  padding: 7px 11px;
+  border-radius: 12px;
+  background: var(--default);
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1.3;
+  text-align: start;
+}
+.funnel-outcome:hover:enabled { background: var(--default-hover); }
+.funnel-outcome:disabled { opacity: .65; }
+.funnel-outcome strong { font-weight: 600; font-variant-numeric: tabular-nums; }
+.overview-funnel [role="button"]:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+.overview-funnel [data-part="funnel-stage-label"] {
+  position: relative;
+  inset-block-start: 12px;
+  color: var(--muted);
+  white-space: normal;
+  text-align: center;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.wheel-detail { min-height: 2.7em; display: grid; place-items: center; text-align: center; text-wrap: balance; font-size: 14px; line-height: 1.35; }
+.reason-card > small, .art-empty { color: var(--muted); font-size: 13px; }
+.art-empty { margin-block: auto; padding-block: 2rem; }
+.consultation-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.consultation-metrics > div {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 3;
+  row-gap: 4px;
+  min-width: 0;
+  padding: 16px;
+  border-radius: var(--analytics-card-radius);
+  background: var(--surface);
+}
+.consultation-metrics dt { display: flex; align-items: flex-start; gap: 4px; color: var(--muted); font-size: 13px; line-height: 1.35; }
+.consultation-metrics dd { display: flex; align-items: baseline; gap: 7px; }
+.consultation-metrics strong { font-size: 30px; font-weight: 550; line-height: 1.25; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.consultation-metrics .metric-norm { color: var(--muted); font-size: 12px; line-height: 1.3; }
+.overview-analytics button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.overview-peak [data-part="point"]:focus-visible { outline-color: #78dcad; outline-offset: -2px; border-radius: 6px; }
+.overview-analytics button:disabled { cursor: default; }
+@container (max-width: 760px) {
+  .consultation-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (max-width: 620px) {
+  .analytics-layout, .reasons-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .analytics-scope { font-size: 12px; text-align: start; }
+  .analytics-card { padding: 18px; }
+  .analytics-number { font-size: 48px; }
+  .overview-peak { min-block-size: clamp(260px, 80cqi, 300px); --peak-number-size: 54px; }
+  .overview-wheel { margin: 2px auto; }
+  .wheel-detail { min-height: 1.4em; }
+  .analysis-list-row { min-height: 44px; }
+  .funnel-outcome, .funnel-heading > button { min-height: 44px; }
+  .overview-funnel { block-size: clamp(166px, 48cqi, 220px); }
+}
+@container (max-width: 460px) {
+  .overview-peak { margin-inline: -6px; }
+  .funnel-plot > p { margin-top: 22px; }
+  .consultation-metrics > div { padding: 14px; }
+}
+@container (max-width: 315px) {
+  .funnel-plot > p { margin-top: 36px; }
+}

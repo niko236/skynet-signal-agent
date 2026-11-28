@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru" class="dark bg-background text-foreground" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SkyNet · Разбор выездов</title>
+    <script>
+      try {
+        if (localStorage.getItem("skynet.theme") === "light") {
+          document.documentElement.classList.remove("dark");
+          document.documentElement.dataset.theme = "light";
+        }
+      } catch {
+        /* Без хранилища остаётся тёмная тема. */
+      }
+    </script>
+    <script type="module" crossorigin src="/skynet/assets/index-CuABt2j1.js"></script>
+    <link rel="stylesheet" crossorigin href="/skynet/assets/index-CkOupGXh.css">
+  </head>
+  <body class="font-sans antialiased">
+    <div id="root"></div>
+  </body>
+</html>

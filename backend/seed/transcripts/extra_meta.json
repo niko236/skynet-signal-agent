@@ -1,0 +1,26 @@
+[
+ {
+  "key": "extra_zarechnoe",
+  "file": "extra_zarechnoe.json",
+  "location": "СНТ «Заречное»",
+  "district": "Гатчинский район",
+  "date": "2026-11-28",
+  "manager": "Анна Белова"
+ },
+ {
+  "key": "extra_druzhba",
+  "file": "extra_druzhba.json",
+  "location": "СНТ «Дружба»",
+  "district": "Всеволожский район",
+  "date": "2026-11-28",
+  "manager": "Игорь Соколов"
+ },
+ {
+  "key": "extra_lugovoe",
+  "file": "extra_lugovoe.json",
+  "location": "СНТ «Луговое»",
+  "district": "Гатчинский район",
+  "date": "2026-11-27",
+  "manager": "Мария Орлова"
+ }
+]

@@ -1,0 +1,42 @@
+[
+ {
+  "key": "extra2_lugovoe",
+  "file": "extra2_lugovoe.json",
+  "location": "СНТ «Луговое»",
+  "district": "Гатчинский район",
+  "date": "2026-11-24",
+  "manager": "Игорь Соколов"
+ },
+ {
+  "key": "extra2_zarechnoe",
+  "file": "extra2_zarechnoe.json",
+  "location": "СНТ «Заречное»",
+  "district": "Гатчинский район",
+  "date": "2026-11-25",
+  "manager": "Мария Орлова"
+ },
+ {
+  "key": "extra2_druzhba",
+  "file": "extra2_druzhba.json",
+  "location": "СНТ «Дружба»",
+  "district": "Всеволожский район",
+  "date": "2026-11-26",
+  "manager": "Анна Белова"
+ },
+ {
+  "key": "extra2_yagodnoe",
+  "file": "extra2_yagodnoe.json",
+  "location": "СНТ «Ягодное»",
+  "district": "Всеволожский район",
+  "date": "2026-11-27",
+  "manager": "Анна Белова"
+ },
+ {
+  "key": "extra2_sosnovy",
+  "file": "extra2_sosnovy.json",
+  "location": "СНТ «Сосновый бор»",
+  "district": "Ломоносовский район",
+  "date": "2026-11-28",
+  "manager": "Мария Орлова"
+ }
+]

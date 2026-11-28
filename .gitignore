@@ -1,0 +1,12 @@
+_reference/
+node_modules/
+__pycache__/
+*.pyc
+.env
+backend/data/*.db*
+backend/data/media/
+.venv/
+venv/
+backend/data/uploads/
+backend/data/server.log
+backend/data/settings.json

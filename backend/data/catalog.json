@@ -1,0 +1,81 @@
+{
+  "_comment": "Прайс SkyNet для частного дома. Все цены взяты с открытого сайта skynet.ru, у каждой записи ссылка и дата просмотра. Записи с training=true — учебные условия, их нет на сайте.",
+  "viewed_at": "2026-11-27",
+  "currency": "RUB",
+  "tariffs": [
+    {
+      "id": "kantri",
+      "name": "Кантри",
+      "speed_mbit": 250,
+      "includes": ["Интернет 250 Мбит/с", "Цифровое ТВ: 22 федеральных канала"],
+      "monthly_no_subscription": 2800,
+      "subscriptions": [
+        {"days": 90, "per_month": 1600, "pay_at_once": 4800, "discount_pct": 42},
+        {"days": 180, "per_month": 1500, "pay_at_once": 9000, "discount_pct": 47},
+        {"days": 365, "per_month": 1400, "pay_at_once": 16800, "discount_pct": 50}
+      ],
+      "source_url": "https://skynet.ru/internet-v-chastnyj-dom/tarif-internet-country/",
+      "viewed_at": "2026-11-27"
+    },
+    {
+      "id": "kantri_pro",
+      "name": "Кантри Pro",
+      "speed_mbit": 600,
+      "includes": ["Интернет 600 Мбит/с", "Цифровое ТВ: 22 федеральных канала", "Внешний IP-адрес"],
+      "monthly_no_subscription": 3800,
+      "subscriptions": [
+        {"days": 90, "per_month": 2100, "pay_at_once": 6300, "discount_pct": 44},
+        {"days": 180, "per_month": 2000, "pay_at_once": 12000, "discount_pct": 47},
+        {"days": 365, "per_month": 1900, "pay_at_once": 22800, "discount_pct": 50}
+      ],
+      "source_url": "https://skynet.ru/internet-v-chastnyj-dom/tarif-internet-country-pro/",
+      "viewed_at": "2026-11-27"
+    }
+  ],
+  "connection": [
+    {"id": "connect_subscription", "name": "Подключение при оплате тарифа от 90 дней", "price": 1000,
+     "source_url": "https://skynet.ru/internet-v-chastnyj-dom/tarif-internet-country/", "viewed_at": "2026-11-27"},
+    {"id": "connect_monthly", "name": "Подключение при помесячной оплате", "price": 3000,
+     "source_url": "https://skynet.ru/internet-v-chastnyj-dom/", "viewed_at": "2026-11-27"},
+    {"id": "connect_vyborg", "name": "Подключение в Выборгском районе", "price": 5000,
+     "note": "Скорость тарифа «Кантри Pro» в Выборгском районе — 500 Мбит/с",
+     "source_url": "https://skynet.ru/internet-v-chastnyj-dom/tarif-internet-country-pro/", "viewed_at": "2026-11-27"}
+  ],
+  "equipment": [
+    {"id": "onu_buy", "name": "Оптический терминал Eltex NTU-1L, покупка", "price": 1800,
+     "note": "Рабочая температура от +5 до +40 °C",
+     "source_url": "https://skynet.ru/internet-v-chastnyj-dom/vse-oborudovanie/ONU-Eltex-viborg/", "viewed_at": "2026-11-27"},
+    {"id": "onu_rent", "name": "Оптический терминал Eltex NTU-1L, аренда", "price_per_month": 100,
+     "source_url": "https://skynet.ru/internet-v-chastnyj-dom/vse-oborudovanie/ONU-Eltex-viborg/", "viewed_at": "2026-11-27"},
+    {"id": "router_wr3000", "name": "Роутер Cudy WR3000 (Wi-Fi 6)", "price": 3500,
+     "source_url": "https://skynet.ru/internet-v-chastnyj-dom/vse-oborudovanie/", "viewed_at": "2026-11-27"},
+    {"id": "mesh_m3000", "name": "Mesh-система CUDY M3000 (1 шт.)", "price": 4500,
+     "source_url": "https://skynet.ru/internet-v-chastnyj-dom/vse-oborudovanie/", "viewed_at": "2026-11-27"},
+    {"id": "mesh_deco_m4_3", "name": "Mesh-система TP-Link Deco M4 (3 шт.)", "price": 16000,
+     "source_url": "https://skynet.ru/internet-v-chastnyj-dom/vse-oborudovanie/", "viewed_at": "2026-11-27"}
+  ],
+  "included_free": [
+    {"id": "free_unlimited", "name": "Трафик не ограничен"},
+    {"id": "free_router_setup", "name": "Установка и настройка роутера Wi-Fi"},
+    {"id": "free_support", "name": "Техническая поддержка круглосуточно"},
+    {"id": "free_tv22", "name": "22 федеральных канала в цифровом качестве"}
+  ],
+  "included_free_source_url": "https://skynet.ru/internet-v-chastnyj-dom/tarif-internet-country/",
+  "facts": [
+    {"id": "own_router_ok", "text": "Свой роутер клиента подходит: покупать роутер SkyNet не обязательно. Настройка роутера входит в тариф.",
+     "source_url": "https://skynet.ru/internet-v-chastnyj-dom/tarif-internet-country/", "viewed_at": "2026-11-27"},
+    {"id": "min_entry", "text": "Минимальный первый платёж: подключение 1 000 ₽ + абонемент на 90 дней 4 800 ₽ + аренда терминала 100 ₽ = 5 900 ₽ (со своим роутером).",
+     "computed": true, "amount": 5900},
+    {"id": "max_entry", "text": "Первый платёж при годовом абонементе с покупкой терминала и роутера: 1 000 + 16 800 + 1 800 + 3 500 = 23 100 ₽.",
+     "computed": true, "amount": 23100},
+    {"id": "season_180", "text": "Для сезонного проживания (май–сентябрь) подходит абонемент на 180 дней: 9 000 ₽ за сезон, зимой платить не нужно.",
+     "computed": true, "amount": 9000}
+  ],
+  "training_conditions": [
+    {"id": "suspension", "training": true,
+     "text": "Учебное условие: приостановка обслуживания по заявлению абонента бесплатная, при активном абонементе недоступна. На сайте SkyNet не опубликовано; условие взято из архивной страницы купленного оператора «Фартел» (2025).",
+     "source_url": "https://web.archive.org/web/2025/https://www.fartel.ru/internet"},
+    {"id": "coverage", "training": true,
+     "text": "Учебная база покрытия: адреса, посёлки и наличие сети придуманы для демонстрации."}
+  ]
+}
