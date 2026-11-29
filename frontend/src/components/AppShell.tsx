@@ -120,13 +120,13 @@ function Contents({pathname, mobile = false, dark, onThemeChange}: {
         <ThemeControl dark={dark} expanded={expanded} onChange={onThemeChange} />
         <div
           className={`bg-default flex items-center gap-2.5 rounded-[14px] ${expanded ? "p-2" : "p-0.5"}`}
-          title={expanded ? undefined : "Гаги Адамян · Руководитель"}
+          title={expanded ? undefined : "Олег Воронцов · Руководитель"}
         >
           <span className="bg-surface text-muted grid size-9 shrink-0 place-items-center rounded-full">
             <Person aria-hidden className="size-4" />
           </span>
           <div className={expanded ? "flex min-w-0 flex-col gap-0.5" : "sr-only"}>
-            <span className="text-foreground truncate text-sm font-medium leading-tight">Гаги Адамян</span>
+            <span className="text-foreground truncate text-sm font-medium leading-tight">Олег Воронцов</span>
             <span className="text-muted truncate text-xs leading-tight">Руководитель</span>
           </div>
         </div>
