@@ -6,7 +6,7 @@ import {api} from "../../api/client";
 
 import type {VisitDetail} from "../../api/types";
 import {plural} from "../../lib/format";
-import {CauseChip, OutcomeChip, Quote, useRules} from "../ui";
+import {CauseChip, OutcomeChip, Quote, TimeLink, useRules} from "../ui";
 
 import {Field, ScoreRing, TONE_TEXT, pctTone} from "./parts";
 
@@ -112,6 +112,9 @@ export function VisitSummary({v, reds, onChanged}: {v: VisitDetail; reds: number
                     норма — от 80 %
                   </span>
                 ) : null}
+                {v.outcome === "application" && v.score_pct != null && v.score_pct < 80 ? (
+                  <span className="text-muted text-xs leading-snug">заявка есть, но разговор прошёл мимо регламента</span>
+                ) : null}
               </div>
             </div>
 
@@ -133,7 +136,6 @@ export function VisitSummary({v, reds, onChanged}: {v: VisitDetail; reds: number
 
             <dl className="grid grid-cols-2 gap-4">
               <SmallMetric label="самый длинный монолог" unit="сек" value={noData ? null : m.longest_monologue_sec} />
-              <SmallMetric label="открытых вопросов менеджера" unit="" value={noData ? null : m.open_questions} />
             </dl>
           </Card.Content>
         </Card>
@@ -157,7 +159,9 @@ function SmallMetric({label, value, unit}: {label: string; value: number | null;
 /** Отказа нет: вместо пустоты — короткий итог разбора по четырём строкам. */
 function NoRefusal({v}: {v: VisitDetail}) {
   const live = v.findings.filter((f) => f.review !== "rejected");
-  const errors = live.filter((f) => f.kind === "error").length;
+  const errList = live.filter((f) => f.kind === "error");
+  const errors = errList.length;
+  const hasRed = errList.some((f) => f.severity === "red");
   const questions = live.filter((f) => f.kind === "question") as (VisitDetail["findings"][number] & {answered?: string | null})[];
   const fullAnswers = questions.filter((q) => q.answered === "full").length;
   const practices = live.filter((f) => f.kind === "practice").length;
@@ -165,8 +169,8 @@ function NoRefusal({v}: {v: VisitDetail}) {
   const priceOk = v.price_check.filter((p) => p.status === "match").length;
   const app = v.outcome === "application";
 
-  const rows: {ok: boolean; text: string}[] = [
-    {ok: errors === 0, text: errors ? `${errors} ${plural(errors, ["отступление", "отступления", "отступлений"])} от регламента` : "Нарушений регламента нет"},
+  const rows: {ok: boolean; text: string; dot?: string; links?: typeof errList}[] = [
+    {ok: errors === 0, text: errors ? `${errors} ${plural(errors, ["отступление", "отступления", "отступлений"])} от регламента` : "Нарушений регламента нет", dot: errors ? (hasRed ? "bg-danger" : "bg-warning") : undefined, links: errList.slice(0, 4)},
     {ok: fullAnswers === questions.length, text: questions.length ? `На ${fullAnswers} из ${questions.length} ${plural(questions.length, ["вопроса", "вопросов", "вопросов"])} посетителя — полный ответ` : "Посетитель вопросов не задавал"},
     {ok: practices > 0, text: practices ? `${practices} ${plural(practices, ["удачный приём", "удачных приёма", "удачных приёмов"])} — можно взять в памятку` : "Удачных приёмов разбор не отметил"},
     {ok: priceOk === prices, text: prices ? `${priceOk} из ${prices} ${plural(prices, ["суммы", "сумм", "сумм"])} совпали с прайсом` : "Сумм менеджер не называл"},
@@ -187,8 +191,17 @@ function NoRefusal({v}: {v: VisitDetail}) {
         <ul className="flex flex-col gap-2.5 pl-8">
           {rows.map((r) => (
             <li key={r.text} className="flex items-start gap-2.5 text-sm">
-              <span className={`mt-1.5 size-2 shrink-0 rounded-full ${r.ok ? "bg-success" : "bg-warning"}`} />
-              <span className="text-foreground leading-snug">{r.text}</span>
+              <span className={`mt-1.5 size-2 shrink-0 rounded-full ${r.dot ?? (r.ok ? "bg-success" : "bg-warning")}`} />
+              <span className="text-foreground leading-snug">
+                {r.text}
+                {r.links?.length ? (
+                  <span className="ml-1 inline-flex flex-wrap gap-0.5 align-baseline">
+                    {r.links.map((f) => (
+                      <TimeLink key={f.id} sec={f.start_sec} segIdx={f.segment_idx} />
+                    ))}
+                  </span>
+                ) : null}
+              </span>
             </li>
           ))}
         </ul>

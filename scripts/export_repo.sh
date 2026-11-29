@@ -17,6 +17,6 @@ rsync -a --delete \
   --exclude='ACTIVE.md' --exclude='CLAUDE.md' \
   --exclude='docs/DESIGN-V3.md' --exclude='docs/ROUND4.md' --exclude='docs/CONTRACT.md' \
   --exclude='docs/screens/' \
-  --exclude='deck/' --exclude='docs/*.pptx' --exclude='docs/*.pdf' --exclude='scripts/build_deck.py' \
+  --exclude='deck/' --exclude='deck2/' --exclude='deck3/' --exclude='docs/*.pptx' --exclude='docs/*.pdf' --exclude='scripts/build_deck.py' \
   "$SRC/" "$DST/"
 echo "Скопировано в $DST"
